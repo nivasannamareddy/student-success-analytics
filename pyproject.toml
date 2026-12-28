@@ -1,0 +1,18 @@
+[project]
+name = "student-success-analytics"
+version = "1.0.0"
+description = "AI-powered student success and early intervention decision-support system"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+exclude = [".venv", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

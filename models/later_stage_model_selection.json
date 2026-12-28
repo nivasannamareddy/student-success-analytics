@@ -1,0 +1,48 @@
+{
+  "scenario": "later_stage",
+  "selected_model": "xgboost",
+  "selection_metric": "cross_validated_pr_auc",
+  "candidates": {
+    "dummy_classifier": {
+      "cv_pr_auc": 0.2097361883069367,
+      "best_params": {}
+    },
+    "logistic_regression": {
+      "cv_pr_auc": 0.8941524348553826,
+      "best_params": {
+        "model__C": 1.0
+      }
+    },
+    "random_forest": {
+      "cv_pr_auc": 0.8863971033273159,
+      "best_params": {
+        "model__max_depth": null,
+        "model__n_estimators": 400
+      }
+    },
+    "gradient_boosting": {
+      "cv_pr_auc": 0.9165265092909397,
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 2,
+        "model__n_estimators": 100
+      }
+    },
+    "xgboost": {
+      "cv_pr_auc": 0.9166523627075961,
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 3,
+        "model__n_estimators": 100
+      }
+    },
+    "lightgbm": {
+      "cv_pr_auc": 0.9086173539791252,
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__n_estimators": 100,
+        "model__num_leaves": 31
+      }
+    }
+  }
+}

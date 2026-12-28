@@ -1,0 +1,98 @@
+{
+  "sex": [
+    {
+      "attribute": "sex",
+      "group": "F",
+      "n_samples": 130,
+      "reliable_sample_size": true,
+      "positive_rate_actual": 0.2,
+      "recall": 0.6923076923076923,
+      "f1_score": 0.48,
+      "false_positive_rate": 0.2980769230769231,
+      "false_negative_rate": 0.3076923076923077
+    },
+    {
+      "attribute": "sex",
+      "group": "M",
+      "n_samples": 83,
+      "reliable_sample_size": true,
+      "positive_rate_actual": 0.30120481927710846,
+      "recall": 0.72,
+      "f1_score": 0.6206896551724138,
+      "false_positive_rate": 0.25862068965517243,
+      "false_negative_rate": 0.28
+    }
+  ],
+  "address": [
+    {
+      "attribute": "address",
+      "group": "R",
+      "n_samples": 67,
+      "reliable_sample_size": true,
+      "positive_rate_actual": 0.29850746268656714,
+      "recall": 0.75,
+      "f1_score": 0.5769230769230769,
+      "false_positive_rate": 0.3617021276595745,
+      "false_negative_rate": 0.25
+    },
+    {
+      "attribute": "address",
+      "group": "U",
+      "n_samples": 146,
+      "reliable_sample_size": true,
+      "positive_rate_actual": 0.21232876712328766,
+      "recall": 0.6774193548387096,
+      "f1_score": 0.5185185185185185,
+      "false_positive_rate": 0.25217391304347825,
+      "false_negative_rate": 0.3225806451612903
+    }
+  ],
+  "Pstatus": [
+    {
+      "attribute": "Pstatus",
+      "group": "A",
+      "n_samples": 28,
+      "reliable_sample_size": false,
+      "positive_rate_actual": 0.10714285714285714,
+      "recall": 1.0,
+      "f1_score": 0.4,
+      "false_positive_rate": 0.36,
+      "false_negative_rate": 0.0
+    },
+    {
+      "attribute": "Pstatus",
+      "group": "T",
+      "n_samples": 185,
+      "reliable_sample_size": true,
+      "positive_rate_actual": 0.2594594594594595,
+      "recall": 0.6875,
+      "f1_score": 0.559322033898305,
+      "false_positive_rate": 0.27007299270072993,
+      "false_negative_rate": 0.3125
+    }
+  ],
+  "famsize": [
+    {
+      "attribute": "famsize",
+      "group": "GT3",
+      "n_samples": 148,
+      "reliable_sample_size": true,
+      "positive_rate_actual": 0.28378378378378377,
+      "recall": 0.6666666666666666,
+      "f1_score": 0.5656565656565656,
+      "false_positive_rate": 0.27358490566037735,
+      "false_negative_rate": 0.3333333333333333
+    },
+    {
+      "attribute": "famsize",
+      "group": "LE3",
+      "n_samples": 65,
+      "reliable_sample_size": true,
+      "positive_rate_actual": 0.13846153846153847,
+      "recall": 0.8888888888888888,
+      "f1_score": 0.47058823529411764,
+      "false_positive_rate": 0.30357142857142855,
+      "false_negative_rate": 0.1111111111111111
+    }
+  ]
+}

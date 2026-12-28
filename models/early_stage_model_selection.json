@@ -1,0 +1,48 @@
+{
+  "scenario": "early_stage",
+  "selected_model": "logistic_regression",
+  "selection_metric": "cross_validated_pr_auc",
+  "candidates": {
+    "dummy_classifier": {
+      "cv_pr_auc": 0.2097361883069367,
+      "best_params": {}
+    },
+    "logistic_regression": {
+      "cv_pr_auc": 0.5085634977046254,
+      "best_params": {
+        "model__C": 0.1
+      }
+    },
+    "random_forest": {
+      "cv_pr_auc": 0.4952358671173422,
+      "best_params": {
+        "model__max_depth": 4,
+        "model__n_estimators": 200
+      }
+    },
+    "gradient_boosting": {
+      "cv_pr_auc": 0.4990250859087693,
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 2,
+        "model__n_estimators": 100
+      }
+    },
+    "xgboost": {
+      "cv_pr_auc": 0.5023821631181088,
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 4,
+        "model__n_estimators": 200
+      }
+    },
+    "lightgbm": {
+      "cv_pr_auc": 0.5080953344614516,
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__n_estimators": 100,
+        "model__num_leaves": 15
+      }
+    }
+  }
+}

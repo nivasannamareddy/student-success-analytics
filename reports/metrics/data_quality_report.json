@@ -1,0 +1,22 @@
+{
+  "math": {
+    "subject": "math",
+    "row_count": 395,
+    "column_count": 34,
+    "missing_value_counts": {},
+    "duplicate_row_count": 0,
+    "schema_violations": [],
+    "range_violations": {},
+    "is_valid": true
+  },
+  "portuguese": {
+    "subject": "portuguese",
+    "row_count": 649,
+    "column_count": 34,
+    "missing_value_counts": {},
+    "duplicate_row_count": 0,
+    "schema_violations": [],
+    "range_violations": {},
+    "is_valid": true
+  }
+}
