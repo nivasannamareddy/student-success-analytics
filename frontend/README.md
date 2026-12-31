@@ -1,4 +1,4 @@
-# Beacon Frontend
+# EduLens Frontend
 
 React + TypeScript + Tailwind v4 + shadcn-style components + Recharts dashboard for the Student
 Success Analytics system. Consumes the existing FastAPI backend in `../api/` — no new backend

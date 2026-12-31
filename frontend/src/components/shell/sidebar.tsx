@@ -27,7 +27,7 @@ export function Sidebar({ collapsed, onToggle, className, onNavigate, footerLabe
         </div>
         {!collapsed && (
           <span className="text-sm font-semibold tracking-tight text-[var(--color-text-primary)]">
-            Beacon
+            Edu<span className="text-[var(--color-accent)]">Lens</span>
           </span>
         )}
       </div>
