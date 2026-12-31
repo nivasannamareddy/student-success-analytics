@@ -12,10 +12,13 @@ from pathlib import Path
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from api.analytics import router as analytics_router
 from api.schemas import (
     BatchPredictionSummary,
     HealthResponse,
@@ -23,7 +26,7 @@ from api.schemas import (
     PredictionRequest,
     PredictionResponse,
 )
-from src.config import MODELS_DIR
+from src.config import FIGURES_DIR, MODELS_DIR, PROJECT_ROOT
 from src.database import get_connection, init_database, log_event, log_prediction
 from src.predict import predict_batch, predict_single
 from src.utils import get_logger
@@ -51,6 +54,26 @@ app = FastAPI(
     version=MODEL_VERSION,
     lifespan=lifespan,
 )
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(analytics_router)
+
+if FIGURES_DIR.exists():
+    app.mount("/static/figures", StaticFiles(directory=str(FIGURES_DIR)), name="figures")
+
+_deliverables_dir = PROJECT_ROOT / "reports"
+if _deliverables_dir.exists():
+    app.mount("/static/reports", StaticFiles(directory=str(_deliverables_dir)), name="reports")
+
+_samples_dir = PROJECT_ROOT / "data" / "samples"
+if _samples_dir.exists():
+    app.mount("/static/samples", StaticFiles(directory=str(_samples_dir)), name="samples")
 
 
 @app.get("/health", response_model=HealthResponse, tags=["System"])
