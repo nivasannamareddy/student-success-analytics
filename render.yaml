@@ -5,11 +5,14 @@ services:
     plan: free
     region: oregon
     branch: main
-    buildCommand: pip install -r requirements.txt
+    healthCheckPath: /health
+    buildCommand: pip install -r requirements-api.txt
     startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
+      - key: ALLOWED_ORIGINS
+        value: https://edulens.online,https://www.edulens.online,https://edulens-dashboard.onrender.com
 
   - type: web
     name: edulens-dashboard
@@ -29,3 +32,6 @@ services:
       - type: rewrite
         source: /*
         destination: /index.html
+    domains:
+      - edulens.online
+      - www.edulens.online
