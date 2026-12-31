@@ -20,7 +20,7 @@ export function Topbar({ onOpenPalette, onOpenMobileNav }: { onOpenPalette: () =
       </Button>
 
       <div className="hidden items-center gap-1.5 text-sm text-[var(--color-text-secondary)] lg:flex">
-        <span>CohortIQ</span>
+        <span>Beacon</span>
         {current && (
           <>
             <ChevronRight className="h-3.5 w-3.5" />
