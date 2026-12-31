@@ -23,7 +23,8 @@ Educational organizations often identify struggling students only after academic
 - Six compared models (Dummy, Logistic Regression, Random Forest, Gradient Boosting, XGBoost, LightGBM) selected by cross-validated PR-AUC.
 - SHAP-based global and per-prediction explainability.
 - Subgroup fairness audit across sex, address type, parental cohabitation status, and family size — none used as model inputs.
-- Six-page Streamlit dashboard and a FastAPI REST service backed by a shared SQLite prediction log.
+- **EduLens** — a React/TypeScript SaaS dashboard (`frontend/`) covering Executive Overview, Student Analytics, Individual Assessment, Batch Assessment, Intervention Insights, Model Performance, Explainable AI, Fairness Analysis, and Reports/Documentation — served by a FastAPI REST backend (`api/`) with a shared SQLite prediction log.
+- A legacy six-page Streamlit dashboard (`app.py`, `pages/`) remains available, sharing the same model and prediction logic.
 - 45 passing automated tests (including per-page dashboard smoke tests) and a CI pipeline (GitHub Actions).
 
 ## Architecture
@@ -47,10 +48,10 @@ flowchart LR
 
     subgraph Serving
         G --> K[(Joblib Pipeline)]
-        K --> L[Streamlit Dashboard]
         K --> M[FastAPI Service]
-        L --> N[(SQLite Prediction Log)]
-        M --> N
+        M --> L[EduLens React Dashboard]
+        M --> O[Legacy Streamlit Dashboard]
+        M --> N[(SQLite Prediction Log)]
     end
 ```
 
@@ -58,7 +59,8 @@ Full detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Technology Stack
 
-Python 3.12 · scikit-learn · XGBoost · LightGBM · SHAP · Streamlit · FastAPI · Pydantic · SQLite · Joblib · pandas · Matplotlib / Seaborn / Plotly · pytest · Ruff · Docker
+Python 3.12 · scikit-learn · XGBoost · LightGBM · SHAP · FastAPI · Pydantic · SQLite · Joblib · pandas · Matplotlib / Seaborn / Plotly · pytest · Ruff · Docker
+React 19 · TypeScript · Vite · Tailwind CSS v4 · Radix UI · Recharts · Streamlit (legacy dashboard)
 
 ## Dataset
 
@@ -82,13 +84,6 @@ make train      # train and select the best model per scenario
 make evaluate   # evaluate on held-out test data, generate SHAP + fairness artifacts
 ```
 
-## Dashboard Instructions
-
-```bash
-make dashboard
-# open http://localhost:8501
-```
-
 ## API Instructions
 
 ```bash
@@ -97,6 +92,29 @@ make api
 ```
 
 See [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) for endpoint reference and example requests.
+
+## EduLens Dashboard (React/TypeScript)
+
+```bash
+cd frontend
+npm install
+npm run dev
+# open http://localhost:5173 (proxies /api and /static to the FastAPI backend on :8000)
+```
+
+See [frontend/README.md](frontend/README.md) for structure and environment variables.
+
+## Legacy Streamlit Dashboard
+
+```bash
+make dashboard
+# open http://localhost:8501
+```
+
+## Deployment
+
+- **EduLens dashboard + API:** deployed on [Render](https://render.com) via [render.yaml](render.yaml) (Blueprint) — FastAPI backend as a Python web service, React frontend as a static site, both auto-deploying from `main`.
+- **Legacy Streamlit dashboard:** live at [student-success-analytics-epp8zknpmfobt6ubmszsfz.streamlit.app](https://student-success-analytics-epp8zknpmfobt6ubmszsfz.streamlit.app/), deployed on [Streamlit Community Cloud](https://streamlit.io/cloud) from `main`.
 
 ## Actual Model Results
 
@@ -114,21 +132,33 @@ Selected by cross-validated PR-AUC among six candidates; evaluated once on a hel
 
 The later-stage model, which incorporates two early in-course grades, substantially outperforms the early-stage model that must predict without any grade information — an expected and transparently reported limitation, not a modeling defect. Full candidate comparison in `models/*_model_selection.json`; full evaluation in [docs/MODEL_CARD.md](docs/MODEL_CARD.md).
 
-## Dashboard Screenshots
+## Dashboard Screenshots (EduLens)
 
-| Executive Overview | Individual Prediction |
+| Executive Overview | Student Analytics |
 |---|---|
-| ![Executive Overview](reports/screenshots/executive_overview.png) | ![Individual Prediction](reports/screenshots/individual_prediction.png) |
+| ![Executive Overview](reports/screenshots/redesign/exec_overview.png) | ![Student Analytics](reports/screenshots/redesign/student_analytics.png) |
 
-| Explainable AI (SHAP) | Fairness Assessment |
+| Individual Assessment | Batch Assessment |
 |---|---|
-| ![Explainable AI](reports/screenshots/explainable_ai.png) | ![Fairness Assessment](reports/screenshots/fairness_analysis.png) |
+| ![Individual Assessment](reports/screenshots/redesign/individual.png) | ![Batch Assessment](reports/screenshots/redesign/batch_after_upload.png) |
 
-| Model Comparison | API Documentation |
+| Model Performance | Explainable AI (SHAP) |
 |---|---|
-| ![Model Comparison](reports/screenshots/model_comparison.png) | ![API Docs](reports/screenshots/api_documentation.png) |
+| ![Model Performance](reports/screenshots/redesign/model_perf.png) | ![Explainable AI](reports/screenshots/redesign/explainability.png) |
 
-Additional screenshots (Student Analytics, Batch Prediction, Project Information, full Model Performance page) are in `reports/screenshots/`.
+| Fairness Analysis | Intervention Insights |
+|---|---|
+| ![Fairness Analysis](reports/screenshots/redesign/fairness.png) | ![Intervention Insights](reports/screenshots/redesign/insights.png) |
+
+| Command Palette (⌘K) | Reports & Documentation |
+|---|---|
+| ![Command Palette](reports/screenshots/redesign/command_palette.png) | ![Docs](reports/screenshots/redesign/docs.png) |
+
+| Dark Mode | Responsive (390px / 768px) |
+|---|---|
+| ![Dark Mode](reports/screenshots/redesign/dark_overview.png) | ![Responsive](reports/screenshots/redesign/responsive_390.png) |
+
+Additional screenshots are in `reports/screenshots/redesign/`.
 
 ## Testing Instructions
 
