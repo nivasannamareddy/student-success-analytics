@@ -12,7 +12,7 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.7
       - key: ALLOWED_ORIGINS
-        value: https://edulens.online,https://www.edulens.online,https://edulens-dashboard.onrender.com
+        value: https://edulens.online,https://www.edulens.online,https://edulens-dashboard.onrender.com,https://edulens-api-072y.onrender.com
 
   - type: web
     name: edulens-dashboard
@@ -22,12 +22,14 @@ services:
     buildCommand: npm install && npm run build
     staticPublishPath: dist
     envVars:
-      # Default Render subdomain for the edulens-api service above.
-      # If you rename that service, update these two to match its onrender.com URL.
+      # The name "edulens-api" was already taken globally on onrender.com,
+      # so Render assigned edulens-api-072y instead. Check the edulens-api
+      # service page in the Render dashboard for its actual URL if this
+      # ever changes (e.g. service recreated under a new name).
       - key: VITE_API_BASE_URL
-        value: https://edulens-api.onrender.com
+        value: https://edulens-api-072y.onrender.com
       - key: VITE_BACKEND_ORIGIN
-        value: https://edulens-api.onrender.com
+        value: https://edulens-api-072y.onrender.com
     routes:
       - type: rewrite
         source: /*
